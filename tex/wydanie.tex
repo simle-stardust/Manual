@@ -1,0 +1,20 @@
+% ===========================================================================
+% Dane wydania: wydawca i numer ISBN
+% ===========================================================================
+% Numer ISBN nadaje wydawca z własnej puli numerów. Pulę numerów przydziela
+% bezpłatnie Krajowe Biuro ISBN w Bibliotece Narodowej (serwis e-ISBN).
+%
+% Zasady:
+%  - Każde wydanie ma swój numer. Nowe wydanie to istotna zmiana treści.
+%    Drobne poprawki (literówki, układ) zostają przy tym samym numerze.
+%  - Każda forma wydania ma swój numer: PDF, druk, EPUB.
+%  - Numer nadany raz nie może zostać użyty ponownie.
+%
+% Gdy pole \isbn jest puste, metryczka nie ma wiersza ISBN,
+% a dokument nie ma tylnej okładki z kodem kreskowym.
+% Numer wpisz z łącznikami, np. 978-83-XXXXXX-X-X.
+\newcommand{\isbn}{}
+\newcommand{\isbnforma}{PDF}
+% Wydawca: osoba albo instytucja, do której należy pula numerów ISBN.
+% Puste pole = brak wiersza "Wydawca" w metryczce.
+\newcommand{\wydawca}{}

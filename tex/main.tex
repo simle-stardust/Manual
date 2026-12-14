@@ -9,6 +9,8 @@
 % Wersja dokumentu: plik tworzy skrypt .scripts/generate_pdf.sh
 \IfFileExists{version.tex}{\input{version.tex}}{%
   \newcommand{\wersja}{wersja robocza}\newcommand{\datawersji}{\today}}
+% Wydawca i numer ISBN: plik tex/wydanie.tex
+\input{wydanie.tex}
 
 \hypersetup{pdftitle={Stardust NEXT – Podręcznik misji stratosferycznych},
   pdfauthor={Marcin Jasiukowicz; Koło Naukowe SimLE, Politechnika Gdańska},
@@ -88,6 +90,7 @@ Dokument jest przygotowany do druku dwustronnego i bindowania. Wydrukuj go w ca�
 \begin{tabularx}{\linewidth}{@{}lL@{}}
 \toprule
 Wydanie & pierwsze (2026), opracowanie: Marcin Jasiukowicz \\
+\wierszewydania
 Wersja dokumentu & \wersja \\
 Data wydania & \datawersji \\
 Koło Naukowe SimLE & \www{www.simle.pl} \\
@@ -150,4 +153,5 @@ Dziękujemy wszystkim, którzy przez lata prowadzili projekt i jego zespoły:\pa
 \input{rozdzialy/B_notatki}
 \input{rozdzialy/literatura}
 
+\tylnaokladka
 \end{document}
