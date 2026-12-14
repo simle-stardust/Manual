@@ -288,4 +288,41 @@
 % Wstawienie wierszy tabeli z pliku (prymityw \input działa w środku tabeli).
 \newcommand{\wiersze}[1]{\csname @@input\endcsname #1 }
 
+% ---------------------------------------------------------------- dane wydania
+% Wiersze metryczki i tylna okładka z kodem kreskowym ISBN (tex/wydanie.tex).
+\RequirePackage{etoolbox}
+\RequirePackage{GS1}
+\newcommand{\wierszewydania}{%
+  \ifdefempty{\wydawca}{}{Wydawca & \wydawca \\}%
+  \ifdefempty{\isbn}{}{ISBN & \isbn\ (\isbnforma) \\}}
+% Kod kreskowy EAN-13 z numeru ISBN; łączniki w numerze nie mają znaczenia.
+% Cyfry pod kodem: krój OCR-B, jeśli jest w instalacji TeX (pełny TeX Live go ma).
+\IfFileExists{ocrb10.tfm}{\def\kodisbnopcje{}}{\def\kodisbnopcje{,ocrb=false}}
+\newcommand{\kodisbn}{%
+  \begingroup\edef\x{\endgroup\noexpand\EANBarcode[module_height=18mm\kodisbnopcje]{\isbn}}\x}
+% Tylna okładka: tylko gdy dokument ma numer ISBN. Zawsze na stronie parzystej
+% (odwrocie ostatniej kartki).
+\newcommand{\tylnaokladka}{%
+  \ifdefempty{\isbn}{}{%
+    \clearpage
+    \ifodd\value{page}\thispagestyle{empty}\null\clearpage\fi
+    \thispagestyle{empty}%
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[sdokladka] (current page.north west) rectangle (current page.south east);
+      \node[anchor=north west,text width=120mm,align=left,font=\sffamily,text=white]
+        at ([xshift=25mm,yshift=-30mm]current page.north west)
+        {{\fontsize{24}{28}\selectfont\bfseries Stardust NEXT\par}\smallskip
+         {\Large Podręcznik misji stratosferycznych\par}\bigskip
+         Ten podręcznik daje niezbędne minimum, aby nowy zespół wyjął sprzęt
+         z~szafki i~wykonał misję balonu stratosferycznego na platformie
+         Stardust NEXT: od celu misji do raportu po locie.\par\bigskip
+         {\color{sdorange}Koło Naukowe SimLE \textbullet{} Politechnika Gdańska\par}};
+      \node[anchor=south west,inner sep=0] at ([xshift=25mm,yshift=25mm]current page.south west)
+        {\includegraphics[width=38mm,trim=69.6 67.2 69.1 67.2,clip]{SimLE_logo_achromatyczny_bialy}};
+      \node[anchor=south east,fill=white,inner sep=3mm,font=\sffamily\small,align=center]
+        at ([xshift=-25mm,yshift=25mm]current page.south east)
+        {ISBN \isbn\\[1mm]\kodisbn};
+    \end{tikzpicture}}}
+
+
 \endinput
